@@ -13,21 +13,24 @@ Sistema completo de gestão para Pet Shop desenvolvido para a disciplina **Desen
 O projeto segue uma arquitetura modular em camadas separando persistência, regras de negócio, roteadores REST e interface web:
 
 - **Backend:** Python 3, FastAPI, Uvicorn
-- **ORM & Banco de Dados:** SQLAlchemy + PostgreSQL 15 (em container Docker)
-- **Autenticação:** JWT (JSON Web Token) com criptografia de senhas
+- **Banco de Dados:** PostgreSQL 15 (container Docker na porta `5433`) com driver `psycopg2`
+- **Autenticação:** Bearer Token (`secrets.token_hex`) com expiração em UTC e hash de senhas via `bcrypt`
 - **Documentação da API:** Swagger UI (`/docs`) e ReDoc (`/redoc`)
 - **Frontend:** HTML5, CSS3 e JavaScript puro (Fetch API)
 - **Testes Automatizados:** Pytest + FastAPI TestClient
 
-### Estrutura do Projeto
+---
+
+## 📂 Estrutura do Projeto
+
 ```text
 Pet_Care/
 ├── backend/
 │   ├── database/
-│   │   ├── database.py      # Configuração da conexão PostgreSQL e sessão ORM
-│   │   └── models.py        # Modelos relacionais (Entidades do banco)
+│   │   ├── database.py      # Configuração da conexão PostgreSQL
+│   │   └── models.py        # Modelos de validação Pydantic
 │   ├── routers/
-│   │   ├── auth.py          # Endpoints de autenticação e login
+│   │   ├── auth.py          # Endpoints de autenticação, login e bloqueio por tentativas
 │   │   ├── tutores.py       # CRUD completo de Tutores
 │   │   └── pets.py          # CRUD completo de Pets
 │   └── main.py              # Ponto de entrada FastAPI, CORS e Handlers de Erro
